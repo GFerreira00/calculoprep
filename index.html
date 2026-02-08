@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Orçamento de Preparação</title>
+  <meta name="description" content="Orçamento automotivo em etapas." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg" aria-hidden="true"></div>
+
+  <header class="topbar no-print">
+    <div class="brand">
+      <div class="logo" aria-hidden="true"></div>
+      <div class="brandText">
+        <div class="brandName">Orçamento de Preparação</div>
+        <div class="brandSub">Feito por: @guii01._</div>
+      </div>
+    </div>
+
+    <div class="topActions">
+      <button class="btn ghost" id="btnReset" type="button">Reset</button>
+      <button class="btn ghost" id="btnPrint" type="button">Salvar PDF</button>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="wizard">
+      <div class="stepHeader">
+        <div class="stepTitle">
+          <span class="pill" id="pillStep">Etapa 1/9</span>
+          <h1 id="stepName">Quantidade de cilindros</h1>
+          <p class="muted" id="stepHint">Digite a quantidade (máx 16).</p>
+        </div>
+
+        <div class="stepProgress" aria-hidden="true">
+          <div class="bar"><div class="barFill" id="barFill"></div></div>
+          <div class="dots" id="dots"></div>
+        </div>
+      </div>
+
+      <div class="card stepCard print-area">
+        <div id="stepBody"></div>
+
+        <div class="nav no-print">
+          <button class="btn ghost" id="btnBack" type="button" disabled>Voltar</button>
+          <button class="btn" id="btnNext" type="button">Continuar</button>
+        </div>
+
+        <p class="miniHint no-print" id="miniHint"></p>
+      </div>
+    </section>
+
+    <aside class="sidebar no-print">
+      <div class="card">
+        <div class="sideTop">
+          <h2>Painel</h2>
+          <span class="pill mini">AO VIVO</span>
+        </div>
+
+        <div class="kpis">
+          <div class="kpi">
+            <div class="kLabel">Setup</div>
+            <div class="kValue" id="kSetup">—</div>
+            <div class="kSub" id="kCyl">—</div>
+          </div>
+          <div class="kpi">
+            <div class="kLabel">Total</div>
+            <div class="kValue glow" id="kTotal">R$ 0</div>
+            <div class="kSub">estimativa</div>
+          </div>
+        </div>
+
+        <div class="kpis" style="margin-top:10px">
+          <div class="kpi">
+            <div class="kLabel">Moral</div>
+            <div class="kValue" id="kMoral">0</div>
+            <div class="kSub">necessária</div>
+          </div>
+          <div class="kpi">
+            <div class="kLabel">Bicos</div>
+            <div class="kValue" id="kInjectQty">—</div>
+            <div class="kSub" id="kInjectModel">—</div>
+          </div>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="receipt">
+          <div class="receiptTop">
+            <span class="muted">Itens</span>
+            <button class="link" id="btnCopyMini" type="button">copiar</button>
+          </div>
+          <div class="receiptBody" id="receiptBody"></div>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
